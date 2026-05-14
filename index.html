@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endangered Plushies</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--clay:#c17a50;--clay-lt:#f5e8dc;--clay-dk:#7a3e20;
+--sage:#5a7a5a;--sage-lt:#e8f0e8;--sage-dk:#3a5a3a;
+--cream:#faf7f2;--bark:#3d2b1f;--bark-lt:#6b4c3b;
+--wool:#e8c84a;--wool-lt:#fdf5d0;--wool-dk:#9a7a10;
+--warm:#f7f2ed;--border:rgba(61,43,31,0.1);
+--white:#fff;--muted:#8a7a70;
+--r:10px;--rlg:16px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--bark);min-height:100vh;overflow-x:hidden}
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--sage-dk);display:flex;align-items:center;gap:7px;cursor:pointer;letter-spacing:-0.02em;flex-shrink:0;text-decoration:none}
+.nav-links{display:flex;gap:2px}
+.nbtn{background:none;border:none;padding:6px 11px;border-radius:7px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.78rem;color:var(--muted);transition:all .15s;white-space:nowrap}
+.nbtn:hover,.nbtn.on{background:var(--sage-lt);color:var(--sage-dk);font-weight:500}
+.nav-right{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.pts-badge{background:var(--wool-lt);border:1px solid #d4a83a;border-radius:20px;padding:4px 11px;font-size:0.76rem;font-weight:500;color:var(--clay-dk);display:flex;align-items:center;gap:4px;cursor:pointer}
+.av{width:32px;height:32px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:500;cursor:pointer}
+.pg{display:none}.pg.on{display:block}
+.wrap{padding:1.25rem 1.5rem;max-width:1060px;margin:0 auto}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--bark);margin-bottom:2px}
+.sec-sub{color:var(--muted);font-size:0.8rem;margin-bottom:1.1rem}
+.hero{background:linear-gradient(140deg,var(--sage-dk) 0%,#4a7a6a 55%,var(--sage) 100%);padding:3rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:#fff;line-height:1.15;margin-bottom:.7rem}
+.hero h1 em{color:var(--wool);font-style:italic}
+.hero p{color:rgba(255,255,255,.8);font-size:1rem;max-width:500px;margin:0 auto 1.5rem;line-height:1.65}
+.hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-hero{background:var(--wool);color:var(--bark);border:none;padding:10px 24px;border-radius:24px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:.88rem;cursor:pointer;transition:all .2s}
+.btn-hero:hover{background:#f0d060;transform:translateY(-1px)}
+.btn-hero-out{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:10px 24px;border-radius:24px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;cursor:pointer;transition:all .2s}
+.btn-hero-out:hover{background:rgba(255,255,255,.2)}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;margin-top:2.5rem;border-top:1px solid rgba(255,255,255,.15);padding-top:1.75rem;flex-wrap:wrap}
+.hstat-num{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#fff;font-weight:600}
+.hstat-label{font-size:.72rem;color:rgba(255,255,255,.6);margin-top:1px;text-align:center}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+.card{background:var(--white);border-radius:var(--rlg);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(61,43,31,.08)}
+.card-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.sbadge{position:absolute;top:9px;right:9px;font-size:.66rem;font-weight:500;padding:2px 8px;border-radius:10px}
+.crit{background:#fee2e2;color:#991b1b}.end{background:#fef3c7;color:#92400e}.vul{background:#d1fae5;color:#065f46}
+.card-body{padding:.9rem}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:1.02rem;color:var(--bark);margin-bottom:1px}
+.card-sci{font-size:.72rem;color:var(--muted);font-style:italic;margin-bottom:.65rem}
+.pbar-wrap{height:5px;background:var(--sage-lt);border-radius:3px;overflow:hidden;margin-bottom:3px}
+.pbar-fill{height:100%;background:var(--sage);border-radius:3px;transition:width 1s}
+.pbar-labels{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-bottom:.65rem}
+.card-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:.65rem}
+.pprice{font-size:1rem;font-weight:500;color:var(--bark)}
+.pwool{font-size:.68rem;color:var(--clay);font-weight:500;margin-top:1px}
+.buybtn{background:var(--clay);color:#fff;border:none;padding:6px 13px;border-radius:16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.75rem;cursor:pointer;transition:background .15s}
+.buybtn:hover{background:var(--clay-dk)}
+.con-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);padding:1.25rem;margin-bottom:1.25rem}
+.con-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.con-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--bark)}
+.con-badge{background:var(--clay-lt);color:var(--clay-dk);padding:3px 11px;border-radius:12px;font-size:.72rem;font-weight:500}
+.sbar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.sbar-lbl{width:130px;font-size:.8rem;color:var(--bark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.sbar-track{flex:1;height:9px;background:var(--sage-lt);border-radius:5px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:5px;transition:width 1.2s}
+.sbar-pct{font-size:.7rem;color:var(--muted);width:30px;text-align:right;flex-shrink:0}
+.sbar-goal{font-size:.7rem;color:var(--muted);width:90px;text-align:right;flex-shrink:0}
+.det-hero{display:grid;grid-template-columns:1fr 1.3fr;gap:0;background:var(--white);border-radius:var(--rlg);border:1px solid var(--border);overflow:hidden;margin-bottom:1.25rem}
+.det-emoji-bg{display:flex;align-items:center;justify-content:center;font-size:6rem;min-height:220px}
+.det-info{padding:1.5rem}
+.det-name{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--bark)}
+.det-sci{font-style:italic;color:var(--muted);margin-bottom:.75rem;font-size:.85rem}
+.det-desc{font-size:.85rem;color:var(--bark);line-height:1.7;margin-bottom:1rem}
+.det-pbar{height:10px;background:var(--sage-lt);border-radius:5px;overflow:hidden;margin-bottom:4px}
+.det-pbar-fill{height:100%;background:var(--sage);border-radius:5px}
+.det-pbar-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:1.1rem}
+.tab{background:none;border:none;padding:8px 15px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tab.on{color:var(--sage-dk);border-bottom-color:var(--sage);font-weight:500}
+.tab-pnl{display:none}.tab-pnl.on{display:block}
+.infograph{background:var(--sage-lt);border-radius:var(--r);padding:1.5rem;text-align:center}
+.infograph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.1rem}
+.istat{background:var(--white);border-radius:8px;padding:.85rem}
+.istat-num{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--sage-dk)}
+.istat-lbl{font-size:.7rem;color:var(--muted);margin-top:1px}
+.video-card{background:var(--bark);border-radius:var(--r);height:180px;display:flex;align-items:center;justify-content:center;margin-bottom:.75rem;cursor:pointer;position:relative;overflow:hidden}
+.play-btn{position:absolute;width:52px;height:52px;background:rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.article-item{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:.85rem;margin-bottom:.65rem;display:flex;gap:.85rem;cursor:pointer;transition:box-shadow .15s}
+.article-item:hover{box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.art-title{font-weight:500;font-size:.85rem;color:var(--bark);margin-bottom:2px}
+.art-meta{font-size:.72rem;color:var(--muted)}
+.back-btn{background:none;border:none;color:var(--sage);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;display:flex;align-items:center;gap:5px;padding:0;margin-bottom:1.1rem}
+.forum-compose{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:1.25rem}
+.forum-textarea{width:100%;border:1px solid var(--border);border-radius:7px;padding:9px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;color:var(--bark);outline:none;resize:none;background:var(--warm)}
+.forum-textarea:focus{border-color:var(--sage)}
+.compose-footer{display:flex;justify-content:space-between;align-items:center;margin-top:9px;flex-wrap:wrap;gap:7px}
+.compose-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag-chip{background:var(--sage-lt);color:var(--sage-dk);padding:3px 9px;border-radius:10px;font-size:.72rem;cursor:pointer}
+.post-btn{background:var(--sage);color:#fff;border:none;padding:7px 18px;border-radius:18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;cursor:pointer}
+.forum-post{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:.85rem}
+.post-header{display:flex;align-items:center;gap:9px;margin-bottom:.65rem}
+.post-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:500;color:#fff;flex-shrink:0}
+.post-name{font-weight:500;font-size:.85rem;color:var(--bark)}
+.post-time{font-size:.7rem;color:var(--muted)}
+.post-tag{font-size:.67rem;padding:2px 8px;border-radius:9px;background:var(--sage-lt);color:var(--sage-dk);margin-left:auto}
+.post-body{font-size:.85rem;color:var(--bark);line-height:1.6;margin-bottom:.85rem}
+.post-actions{display:flex;gap:9px}
+.pabtn{background:none;border:none;color:var(--muted);font-size:.75rem;cursor:pointer;display:flex;align-items:center;gap:3px;font-family:'Plus Jakarta Sans',sans-serif;padding:3px 7px;border-radius:5px}
+.pabtn:hover{background:var(--sage-lt);color:var(--sage-dk)}
+.profile-hero{background:var(--white);border-radius:var(--rlg);border:1px solid var(--border);padding:1.5rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.profile-av{width:72px;height:72px;border-radius:50%;background:var(--sage);color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.8rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.profile-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--bark);margin-bottom:2px}
+.profile-sub{color:var(--muted);font-size:.8rem;margin-bottom:.65rem}
+.wool-display{display:flex;align-items:center;gap:7px}
+.wool-count{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--clay)}
+.wool-lbl{font-size:.72rem;color:var(--muted)}
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.85rem;margin-bottom:1.25rem}
+.impact-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1rem;text-align:center}
+.impact-e{font-size:1.6rem;margin-bottom:5px}
+.impact-val{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--bark)}
+.impact-lbl{font-size:.7rem;color:var(--muted)}
+.wool-balls-section{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-bottom:1.25rem}
+.wb-title{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--bark);margin-bottom:.5rem}
+.wb-sub{font-size:.72rem;color:var(--muted);margin-bottom:.85rem}
+.wool-balls-row{display:flex;flex-wrap:wrap;gap:5px}
+.tracker-section{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;margin-bottom:1.25rem}
+.tracker-header{background:var(--warm);padding:.85rem 1.1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.tracker-title{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--bark)}
+.tracker-progress{font-size:.75rem;color:var(--muted)}
+.tracker-body{padding:1.1rem}
+.pattern-item{border:1px solid var(--border);border-radius:var(--r);margin-bottom:.75rem;overflow:hidden}
+.pattern-item-header{display:flex;align-items:center;gap:.85rem;padding:.85rem;background:var(--warm);cursor:pointer}
+.pi-emoji{font-size:1.8rem;flex-shrink:0}
+.pi-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--bark)}
+.pi-sci{font-size:.7rem;color:var(--muted);font-style:italic}
+.pi-progress{margin-left:auto;text-align:right;flex-shrink:0}
+.pi-pct{font-size:.85rem;font-weight:500;color:var(--sage-dk)}
+.pi-count{font-size:.7rem;color:var(--muted)}
+.pi-toggle{font-size:.7rem;color:var(--muted);margin-left:7px}
+.pi-bar-wrap{height:5px;background:var(--sage-lt)}
+.pi-bar-fill{height:100%;background:var(--sage);transition:width .4s}
+.pattern-rows{display:none;padding:.75rem 1rem;border-top:1px solid var(--border)}
+.pattern-rows.open{display:block}
+.row-section-title{font-size:.78rem;font-weight:500;color:var(--bark);margin-bottom:.45rem;margin-top:.5rem}
+.row-item{display:flex;align-items:center;gap:.65rem;padding:5px 4px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:5px}
+.row-item:hover{background:var(--warm)}
+.row-item:last-child{border-bottom:none}
+.row-check{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;background:var(--white)}
+.row-check.done{background:var(--sage);border-color:var(--sage)}
+.row-label{font-size:.78rem;color:var(--bark);flex:1}
+.row-label.done{text-decoration:line-through;color:var(--muted)}
+.purchase-list{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.purch-item{padding:.85rem 1.1rem;display:flex;align-items:center;gap:.85rem;border-bottom:1px solid var(--border)}
+.purch-item:last-child{border:none}
+.purch-e{font-size:1.6rem}
+.purch-name{font-weight:500;font-size:.85rem;color:var(--bark)}
+.purch-date{font-size:.7rem;color:var(--muted)}
+.purch-pts{margin-left:auto;font-weight:500;color:var(--clay);font-size:.8rem}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(50,30,15,.55);z-index:200;align-items:center;justify-content:center}
+.modal-bg.on{display:flex}
+.modal{background:var(--white);border-radius:var(--rlg);width:92%;max-width:450px;overflow:hidden;max-height:90vh;overflow-y:auto}
+.modal-hdr{background:var(--warm);padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--bark)}
+.close-btn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:1.2rem;line-height:1}
+.modal-body{padding:1.25rem}
+.checkout-item{display:flex;align-items:center;gap:.85rem;background:var(--warm);border-radius:var(--r);padding:.9rem;margin-bottom:.9rem}
+.ci-e{font-size:2.2rem}
+.ci-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--bark)}
+.ci-sci{font-size:.72rem;color:var(--muted);font-style:italic}
+.ci-price{margin-left:auto;font-size:1rem;font-weight:500;color:var(--bark)}
+.impact-box{background:var(--sage-lt);border-radius:var(--r);padding:.75rem .9rem;margin-bottom:.9rem;font-size:.8rem;color:var(--sage-dk);line-height:1.5}
+.impact-box strong{font-weight:500;display:block;margin-bottom:2px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.form-field{display:flex;flex-direction:column;gap:3px}
+.form-field label{font-size:.72rem;color:var(--muted)}
+.form-field input{border:1px solid var(--border);border-radius:6px;padding:7px 9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.8rem;color:var(--bark);background:var(--warm);outline:none}
+.form-field input:focus{border-color:var(--clay)}
+.total-row{display:flex;justify-content:space-between;font-weight:500;color:var(--bark);padding:.65rem 0;border-top:1px solid var(--border);margin-top:.4rem;margin-bottom:.85rem}
+.total-sub{font-size:.7rem;color:var(--muted);margin-top:1px;font-weight:400}
+.pay-btn{width:100%;background:var(--clay);color:#fff;border:none;padding:11px;border-radius:18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;cursor:pointer;font-weight:500}
+.pay-btn:hover{background:var(--clay-dk)}
+.step-dots{display:flex;justify-content:center;gap:5px;margin-bottom:1rem}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:all .3s}
+.dot.on{background:var(--clay);width:18px;border-radius:4px}
+.success-modal{background:var(--white);border-radius:var(--rlg);width:92%;max-width:400px;padding:1.75rem;text-align:center}
+.success-e{font-size:3rem;margin-bottom:.75rem}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--bark);margin-bottom:.4rem}
+.success-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.1rem;line-height:1.6}
+.wool-row{display:flex;justify-content:center;gap:5px;font-size:1.6rem;margin-bottom:.4rem}
+.wool-pts-lbl{font-size:.78rem;color:var(--clay-dk);font-weight:500;margin-bottom:1.25rem}
+.action-row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+.act-btn{border:1px solid var(--border);background:none;padding:7px 14px;border-radius:16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;cursor:pointer;color:var(--bark)}
+.act-btn:hover{background:var(--warm)}
+.act-btn.prim{background:var(--sage);color:#fff;border-color:var(--sage)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.9rem}
+.gcard{background:var(--white);border-radius:var(--rlg);border:1px solid var(--border);overflow:hidden;transition:transform .2s}
+.gcard:hover{transform:translateY(-2px)}
+.gcard-img{height:145px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;background:var(--warm)}
+.gcard-body{padding:.7rem}
+.gcard-user{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.gcard-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:500;color:#fff}
+.gcard-name{font-size:.75rem;color:var(--bark);font-weight:500}
+.gcard-cap{font-size:.72rem;color:var(--muted);line-height:1.4;margin-bottom:.45rem}
+.gcard-footer{display:flex;align-items:center;justify-content:space-between}
+.glikes{font-size:.68rem;color:var(--muted)}
+.gspecies{font-size:.64rem;background:var(--clay-lt);color:var(--clay-dk);padding:2px 7px;border-radius:9px}
+.upload-card{background:var(--white);border:1.5px dashed var(--clay);border-radius:var(--rlg);height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.upload-card:hover{background:var(--clay-lt)}
+.filters{display:flex;gap:6px;margin-bottom:1.1rem;flex-wrap:wrap}
+.fbtn{background:var(--white);border:1px solid var(--border);padding:5px 13px;border-radius:18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;cursor:pointer;color:var(--muted)}
+.fbtn.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--bark);color:#fff;padding:9px 20px;border-radius:22px;font-size:.78rem;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hero h1{font-size:1.9rem}
+  .det-hero{grid-template-columns:1fr}
+  .infograph-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" onclick="show('home')">🐾 Endangered Plushies</a>
+  <div class="nav-links">
+    <button class="nbtn on" onclick="show('home')">Home</button>
+    <button class="nbtn" onclick="show('shop')">Shop</button>
+    <button class="nbtn" onclick="show('species')">Species</button>
+    <button class="nbtn" onclick="show('gallery')">Gallery</button>
+    <button class="nbtn" onclick="show('forum')">Community</button>
+    <button class="nbtn" onclick="show('account')">My Account</button>
+  </div>
+  <div class="nav-right">
+    <div class="pts-badge" onclick="show('account')">🧶 <span id="nav-pts">340</span> balls</div>
+    <div class="av" onclick="show('account')">AN</div>
+  </div>
+</nav>
+
+<div id="pg-home" class="pg on">
+  <div class="hero">
+    <h1>Crochet patterns that<br><em>protect wild lives</em></h1>
+    <p>Every pattern you buy funds real conservation programs. Earn wool ball points, track your progress, and help endangered species — one stitch at a time.</p>
+    <div class="hero-ctas">
+      <button class="btn-hero" onclick="show('shop')">Browse Patterns</button>
+      <button class="btn-hero-out" onclick="show('species')">Meet the Species</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-num">$47,230</div><div class="hstat-label">raised for conservation</div></div>
+      <div><div class="hstat-num">2,841</div><div class="hstat-label">patterns purchased</div></div>
+      <div><div class="hstat-num">18</div><div class="hstat-label">species protected</div></div>
+      <div><div class="hstat-num">6,200+</div><div class="hstat-label">community members</div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sec-title" style="margin-top:1.5rem">Conservation goals</div>
+    <div class="sec-sub">Every purchase moves the bar — watch our progress in real time</div>
+    <div class="con-card">
+      <div class="con-header"><div class="con-title">2025 ONG Funding Targets</div><div class="con-badge">Active campaigns</div></div>
+      <div id="home-con-bars"></div>
+    </div>
+    <div class="sec-title">Featured patterns</div>
+    <div class="sec-sub">Our most loved designs this season</div>
+    <div class="card-grid" id="home-featured"></div>
+  </div>
+</div>
+
+<div id="pg-shop" class="pg">
+  <div class="wrap">
+    <div class="sec-title">Pattern Shop</div>
+    <div class="sec-sub">Each purchase directly funds conservation — earn wool balls with every buy</div>
+    <div class="filters">
+      <button class="fbtn on" onclick="filterShop('all',this)">All species</button>
+      <button class="fbtn" onclick="filterShop('crit',this)">Critically endangered</button>
+      <button class="fbtn" onclick="filterShop('end',this)">Endangered</button>
+      <button class="fbtn" onclick="filterShop('vul',this)">Vulnerable</button>
+    </div>
+    <div class="card-grid" id="shop-grid"></div>
+  </div>
+</div>
+
+<div id="pg-species" class="pg">
+  <div id="species-list">
+    <div class="wrap">
+      <div class="sec-title">Species we protect</div>
+      <div class="sec-sub">Learn about each animal — infographics, videos, and scientific articles</div>
+      <div class="card-grid" id="species-grid"></div>
+    </div>
+  </div>
+  <div id="species-detail" style="display:none">
+    <div class="wrap">
+      <button class="back-btn" onclick="showSpeciesList()">← Back to all species</button>
+      <div id="det-content"></div>
+    </div>
+  </div>
+</div>
+
+<div id="pg-gallery" class="pg">
+  <div class="wrap">
+    <div class="sec-title">Plushie gallery</div>
+    <div class="sec-sub">Share your finished plushies and inspire the community</div>
+    <div class="filters">
+      <button class="fbtn on">All</button>
+      <button class="fbtn">🦁 Leopard</button>
+      <button class="fbtn">🐢 Turtle</button>
+      <button class="fbtn">🦜 Macaw</button>
+      <button class="fbtn">🐬 Vaquita</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</div>
+
+<div id="pg-forum" class="pg">
+  <div class="wrap">
+    <div class="sec-title">Community Forum</div>
+    <div class="sec-sub">Share your crocheted plushies, tips, and conservation stories</div>
+    <div class="forum-compose">
+      <textarea class="forum-textarea" rows="3" placeholder="Share a finished project, ask for help, or talk about your favourite species..."></textarea>
+      <div class="compose-footer">
+        <div class="compose-tags">
+          <div class="tag-chip">📸 Finished!</div>
+          <div class="tag-chip">🧵 Pattern help</div>
+          <div class="tag-chip">🌿 Conservation</div>
+          <div class="tag-chip">🐾 WIP</div>
+        </div>
+        <button class="post-btn" onclick="toast('Post shared! 🌿')">Post</button>
+      </div>
+    </div>
+    <div id="forum-posts"></div>
+  </div>
+</div>
+
+<div id="pg-account" class="pg">
+  <div class="wrap">
+    <div class="profile-hero">
+      <div class="profile-av">AN</div>
+      <div>
+        <div class="profile-name">Ana Navarro</div>
+        <div class="profile-sub">Member since January 2024 · Conservation Champion 🏅</div>
+        <div class="wool-display">
+          <div style="font-size:1.7rem">🧶</div>
+          <div><div class="wool-count" id="profile-pts">340</div><div class="wool-lbl">wool balls earned</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wool-balls-section">
+      <div class="wb-title">Your wool ball collection</div>
+      <div class="wb-sub">Each ball represents a pattern purchase — and a life protected 🐾</div>
+      <div class="wool-balls-row" id="wool-balls-row"></div>
+    </div>
+    <div class="sec-title">Impact stats</div>
+    <div class="sec-sub" style="margin-bottom:.85rem">Your personal contribution to conservation</div>
+    <div class="impact-grid">
+      <div class="impact-card"><div class="impact-e">🛒</div><div class="impact-val" id="stat-patterns">3</div><div class="impact-lbl">patterns bought</div></div>
+      <div class="impact-card"><div class="impact-e">🌍</div><div class="impact-val" id="stat-donated">$28</div><div class="impact-lbl">contributed</div></div>
+      <div class="impact-card"><div class="impact-e">🐾</div><div class="impact-val">3</div><div class="impact-lbl">species supported</div></div>
+      <div class="impact-card"><div class="impact-e">🏅</div><div class="impact-val">Gold</div><div class="impact-lbl">tier status</div></div>
+      <div class="impact-card"><div class="impact-e">🧵</div><div class="impact-val" id="stat-rows">0</div><div class="impact-lbl">rows completed</div></div>
+    </div>
+    <div class="sec-title" style="margin-top:1.25rem">Pattern progress tracker</div>
+    <div class="sec-sub" style="margin-bottom:.85rem">Mark each row as done — track how far you've stitched!</div>
+    <div class="tracker-section">
+      <div class="tracker-header">
+        <div class="tracker-title">My purchased patterns</div>
+        <div class="tracker-progress" id="tracker-overall"></div>
+      </div>
+      <div class="tracker-body" id="tracker-body"></div>
+    </div>
+    <div class="sec-title">Purchase history</div>
+    <div class="sec-sub" style="margin-bottom:.85rem">All patterns you've bought</div>
+    <div class="purchase-list" id="purchase-list"></div>
+  </div>
+</div>
+
+<!-- BUY MODAL -->
+<div class="modal-bg" id="buy-modal">
+  <div class="modal" id="modal-checkout">
+    <div class="modal-hdr">
+      <div class="modal-title" id="modal-item-title">Buy Pattern</div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-dots"><div class="dot on" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
+      <div id="step-1">
+        <div class="checkout-item">
+          <div class="ci-e" id="ci-e">🦁</div>
+          <div><div class="ci-name" id="ci-name">Amur Leopard</div><div class="ci-sci" id="ci-sci">Panthera pardus orientalis</div><div style="margin-top:4px;font-size:.7rem;color:var(--sage-dk);font-weight:500">🧶 +<span id="ci-pts">45</span> wool balls</div></div>
+          <div class="ci-price" id="ci-price">$8.99</div>
+        </div>
+        <div class="impact-box" id="impact-txt"><strong>🌿 Your impact</strong>Loading...</div>
+        <div class="form-row"><div class="form-field" style="grid-column:1/-1"><label>Email</label><input type="text" value="ana@example.com"></div></div>
+        <div class="form-row"><div class="form-field"><label>First name</label><input type="text" value="Ana"></div><div class="form-field"><label>Last name</label><input type="text" value="Navarro"></div></div>
+        <div class="total-row"><div><div>Total</div><div class="total-sub">PDF + printable version included</div></div><div id="total-1">$8.99</div></div>
+        <button class="pay-btn" onclick="goStep(2)">Continue to payment →</button>
+      </div>
+      <div id="step-2" style="display:none">
+        <div style="font-size:.75rem;color:var(--muted);margin-bottom:.85rem">Secure payment details</div>
+        <div class="form-field" style="margin-bottom:8px"><label>Card number</label><input type="text" placeholder="1234 5678 9012 3456"></div>
+        <div class="form-row"><div class="form-field"><label>Expiry</label><input type="text" placeholder="MM / YY"></div><div class="form-field"><label>CVC</label><input type="text" placeholder="123"></div></div>
+        <div class="form-field" style="margin-top:8px;margin-bottom:.85rem"><label>Name on card</label><input type="text" value="Ana Navarro"></div>
+        <div class="total-row"><div>Total</div><div id="total-2">$8.99</div></div>
+        <button class="pay-btn" onclick="goStep(3)">Complete purchase 🔒</button>
+      </div>
+      <div id="step-3" style="display:none"></div>
+    </div>
+  </div>
+  <div class="success-modal" id="modal-success" style="display:none">
+    <div class="success-e" id="s-e">🦁</div>
+    <div class="success-title">Pattern unlocked!</div>
+    <div class="success-sub">Thank you, Ana! Your purchase funds <strong id="s-prog">conservation</strong>. The pattern is now in your library.</div>
+    <div class="wool-row" id="s-wool">🧶 🧶 🧶</div>
+    <div class="wool-pts-lbl" id="s-pts-lbl">+45 wool balls earned!</div>
+    <div class="action-row">
+      <button class="act-btn prim" onclick="show('account');closeModal()">🧶 View my collection</button>
+      <button class="act-btn" onclick="closeModal()">Keep shopping</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SPECIES=[
+  {id:1,e:'🦁',n:'Amur Leopard',sci:'Panthera pardus orientalis',st:'crit',sl:'Critically endangered',bg:'#fef3c7',price:8.99,pts:45,goal:5000,raised:3740,prog:'Amur Leopard Conservation Program · WWF Russia',pop:'~84',hab:'Russian Far East',threat:'Habitat loss & poaching',desc:"The Amur leopard is the world's rarest wild cat, with fewer than 100 individuals remaining. This solitary predator faces habitat loss and poaching across its range in the Russian Far East."},
+  {id:2,e:'🐢',n:'Hawksbill Turtle',sci:'Eretmochelys imbricata',st:'crit',sl:'Critically endangered',bg:'#e8f0e8',price:6.50,pts:33,goal:8000,raised:5120,prog:'Sea Turtle Conservancy · IUCN Marine',pop:'~8,000',hab:'Tropical oceans',threat:'Shell trade & bycatch',desc:'Hawksbill sea turtles are critically endangered, distinguished by their narrow pointed beak. Their beautifully patterned shells have made them a long-time target for illegal trade.'},
+  {id:3,e:'🦏',n:'Black Rhinoceros',sci:'Diceros bicornis',st:'crit',sl:'Critically endangered',bg:'#f5f5f0',price:9.99,pts:50,goal:12000,raised:7800,prog:'Save the Rhino · WWF Africa',pop:'~5,500',hab:'African savanna',threat:'Poaching for horn trade',desc:'Once widespread across sub-Saharan Africa, the black rhino has suffered a dramatic population decline due to relentless poaching for its horn and extensive habitat loss.'},
+  {id:4,e:'🦜',n:"Spix's Macaw",sci:'Cyanopsitta spixii',st:'crit',sl:'Critically endangered',bg:'#e6f1fb',price:7.50,pts:38,goal:6000,raised:4450,prog:"ACTP · Brazilian Reintroduction Programme",pop:'~160 captive',hab:"Brazilian caatinga",threat:'Deforestation & trapping',desc:"Spix's Macaw is a small blue parrot declared extinct in the wild in 2000. Captive breeding programs are working to reintroduce this stunning bird to Brazil's caatinga biome."},
+  {id:5,e:'🐼',n:'Giant Panda',sci:'Ailuropoda melanoleuca',st:'vul',sl:'Vulnerable',bg:'#f5f5f5',price:7.99,pts:40,goal:10000,raised:9100,prog:'WWF Panda Program · China Conservation',pop:'~1,864',hab:"Chinese mountain forests",threat:'Bamboo habitat loss',desc:"The giant panda is an iconic conservation success story. Thanks to decades of protection, panda numbers have slowly recovered in China's mountain forests."},
+  {id:6,e:'🐬',n:'Vaquita Porpoise',sci:'Phocoena sinus',st:'crit',sl:'Critically endangered',bg:'#e6f1fb',price:11.99,pts:60,goal:15000,raised:6200,prog:'CIRVA · Sea of Cortez Alliance',pop:'<10',hab:'Gulf of California',threat:'Gillnet bycatch',desc:"The vaquita is the world's smallest and most endangered marine mammal. Native to Mexico's Gulf of California, fewer than 10 individuals are believed to remain. Urgent action is critical."},
+];
+const GALLERY=[
+  {e:'🐢',n:'María G.',av:'MG',c:'#5a7a5a',cap:'Hawksbill Turtle in cotton yarn — took 3 weeks!',sp:'Hawksbill Turtle',likes:47},
+  {e:'🦁',n:'Tom K.',av:'TK',c:'#c17a50',cap:'Finished the Amur Leopard 🐆 The spots were tricky!',sp:'Amur Leopard',likes:89},
+  {e:'🦜',n:'Sofia R.',av:'SR',c:'#7a4a8a',cap:"Spix's Macaw in cobalt blue — so in love 💙",sp:"Spix's Macaw",likes:124},
+  {e:'🐼',n:'Jan L.',av:'JL',c:'#3a5a3a',cap:'Giant Panda for my daughter — she was thrilled!',sp:'Giant Panda',likes:63},
+  {e:'🦏',n:'Priya M.',av:'PM',c:'#8a5a3a',cap:'Black Rhino with hand-embroidered details.',sp:'Black Rhinoceros',likes:55},
+  {e:'🐬',n:'Carlos B.',av:'CB',c:'#4a6a8a',cap:'Vaquita Porpoise — rare in the wild, now on my shelf.',sp:'Vaquita Porpoise',likes:201},
+];
+const FORUM_POSTS=[
+  {u:'María G.',av:'MG',c:'#5a7a5a',t:'2h ago',tag:'📸 Finished!',body:"Just finished my Amur Leopard pattern and I am IN LOVE 🐆 The spots came out perfectly! Already starting the Hawksbill Turtle next.",likes:24,comments:7},
+  {u:'Tom K.',av:'TK',c:'#c17a50',t:'5h ago',tag:'🧵 Pattern help',body:"Hey community! I'm having trouble with the hawksbill turtle shell texture — has anyone found a good way to do the scale pattern without it looking flat?",likes:8,comments:12},
+  {u:'Sofia R.',av:'SR',c:'#7a4a8a',t:'1d ago',tag:'🌿 Conservation',body:"Just read that the vaquita is down to fewer than 10 individuals 💔 It makes buying these patterns feel so much more meaningful. Every stitch matters!",likes:56,comments:19},
+  {u:'Jan L.',av:'JL',c:'#3a5a3a',t:'2d ago',tag:'🐾 WIP',body:"Starting my 4th pattern — the Spix's Macaw! I'm aiming to collect the full critically endangered set. Anyone else doing a themed collection?",likes:31,comments:14},
+];
+const TRACKER_PATTERNS=[
+  {id:1,e:'🦁',n:'Amur Leopard',sci:'Panthera pardus orientalis',sections:[
+    {title:'Head',rows:['Round 1: 6 sc in magic ring (6)','Round 2: Inc in each st (12)','Round 3: [sc, inc] × 6 (18)','Round 4: [sc 2, inc] × 6 (24)','Rounds 5–8: sc around (24)','Round 9: [sc 2, dec] × 6 (18)']},
+    {title:'Body',rows:['Round 1: 6 sc in magic ring (6)','Round 2: Inc in each st (12)','Round 3: [sc 3, inc] × 3 (15)','Rounds 4–10: sc around (15)','Round 11: [sc 3, dec] × 3 (12)']},
+    {title:'Ears (make 2)',rows:['Round 1: 6 sc in magic ring','Round 2: [sc, inc] × 3 (9)','Fasten off, leave tail for sewing']},
+    {title:'Tail',rows:['Ch 15, sc in each ch back','Fasten off']},
+  ]},
+  {id:4,e:'🦜',n:"Spix's Macaw",sci:'Cyanopsitta spixii',sections:[
+    {title:'Body',rows:['Round 1: 6 sc in magic ring (6)','Round 2: Inc in each st (12)','Round 3: [sc, inc] × 6 (18)','Rounds 4–7: sc around (18)','Round 8: [sc, dec] × 6 (12)']},
+    {title:'Head',rows:['Round 1: 6 sc in magic ring (6)','Round 2: Inc in each st (12)','Rounds 3–4: sc around (12)','Round 5: [sc 2, dec] × 3 (9)']},
+    {title:'Wings (make 2)',rows:['Ch 10, sc across (9)','Row 2: dec, sc 5, dec (7)','Row 3: dec, sc 3, dec (5)','Fasten off']},
+  ]},
+  {id:6,e:'🐬',n:'Vaquita Porpoise',sci:'Phocoena sinus',sections:[
+    {title:'Body',rows:['Round 1: 6 sc in magic ring (6)','Round 2: Inc × 6 (12)','Round 3: [sc, inc] × 6 (18)','Round 4: [sc 2, inc] × 6 (24)','Rounds 5–12: sc around (24)','Round 13: [sc 2, dec] × 6 (18)','Round 14: [sc, dec] × 6 (12)']},
+    {title:'Dorsal fin',rows:['Ch 6, sc in 2nd ch from hook (5)','Row 2: dec, sc 1, dec (3)','Fasten off']},
+    {title:'Flippers (make 2)',rows:['Ch 8, sc across (7)','Row 2–3: sc across','Fasten off, sew to body']},
+  ]},
+];
+let userPts=340,rowState={},purchased=[1,4,6],curBuyItem=SPECIES[0],trackerOpen={};
+function show(pg){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+pg).classList.add('on');
+  const map={home:0,shop:1,species:2,gallery:3,forum:4,account:5};
+  document.querySelectorAll('.nbtn')[map[pg]]?.classList.add('on');
+  if(pg==='home'){renderHomeConBars();renderFeatured();}
+  if(pg==='shop')renderShop('all');
+  if(pg==='species')renderSpeciesList();
+  if(pg==='gallery')renderGallery();
+  if(pg==='forum')renderForum();
+  if(pg==='account')renderAccount();
+  window.scrollTo(0,0);
+}
+function renderHomeConBars(){
+  const colors={crit:'#d85a30',end:'#ba7517',vul:'#3a5a3a'};
+  document.getElementById('home-con-bars').innerHTML=SPECIES.map(s=>{
+    const pct=Math.round(s.raised/s.goal*100);
+    return`<div class="sbar-row"><div class="sbar-lbl">${s.e} ${s.n}</div><div class="sbar-track"><div class="sbar-fill" style="width:${pct}%;background:${colors[s.st]||'#5a7a5a'}"></div></div><div class="sbar-pct">${pct}%</div><div class="sbar-goal">$${s.raised.toLocaleString()} / $${s.goal.toLocaleString()}</div></div>`;
+  }).join('');
+}
+function renderFeatured(){
+  document.getElementById('home-featured').innerHTML=SPECIES.slice(0,3).map(s=>speciesCard(s,"show('shop')")).join('');
+}
+function speciesCard(s,onclick){
+  const pct=Math.round(s.raised/s.goal*100),owned=purchased.includes(s.id);
+  return`<div class="card" onclick="${onclick||''}">
+    <div class="card-img" style="background:${s.bg}"><span style="font-size:4rem">${s.e}</span><span class="sbadge ${s.st}">${s.sl}</span></div>
+    <div class="card-body">
+      <div class="card-name">${s.n}</div><div class="card-sci">${s.sci}</div>
+      <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%"></div></div>
+      <div class="pbar-labels"><span>Conservation goal</span><span>${pct}%</span></div>
+      <div class="card-footer">
+        <div><div class="pprice">${owned?'<span style="color:var(--sage-dk);font-size:.85rem">✓ Owned</span>':'$'+s.price.toFixed(2)}</div><div class="pwool">🧶 +${s.pts} wool balls</div></div>
+        ${owned?`<button class="buybtn" style="background:var(--sage)" onclick="event.stopPropagation();show('account')">View pattern</button>`:`<button class="buybtn" onclick="event.stopPropagation();openBuy(${s.id})">Buy Pattern</button>`}
+      </div>
+    </div>
+  </div>`;
+}
+function renderShop(f){
+  const list=f==='all'?SPECIES:SPECIES.filter(s=>s.st===f);
+  document.getElementById('shop-grid').innerHTML=list.map(s=>speciesCard(s)).join('');
+}
+function filterShop(f,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderShop(f);
+}
+function openBuy(id){
+  curBuyItem=SPECIES.find(s=>s.id===id)||SPECIES[0];
+  document.getElementById('modal-item-title').textContent=curBuyItem.n+' Pattern';
+  document.getElementById('ci-e').textContent=curBuyItem.e;
+  document.getElementById('ci-name').textContent=curBuyItem.n;
+  document.getElementById('ci-sci').textContent=curBuyItem.sci;
+  document.getElementById('ci-pts').textContent=curBuyItem.pts;
+  document.getElementById('ci-price').textContent='$'+curBuyItem.price.toFixed(2);
+  document.getElementById('total-1').textContent='$'+curBuyItem.price.toFixed(2);
+  document.getElementById('total-2').textContent='$'+curBuyItem.price.toFixed(2);
+  document.getElementById('impact-txt').innerHTML=`<strong>🌿 Your impact</strong>$${curBuyItem.price.toFixed(2)} goes directly to ${curBuyItem.prog}. Every stitch saves a life.`;
+  goStep(1);
+  document.getElementById('modal-checkout').style.display='';
+  document.getElementById('modal-success').style.display='none';
+  document.getElementById('buy-modal').classList.add('on');
+}
+function goStep(n){
+  [1,2,3].forEach(i=>{
+    const el=document.getElementById('step-'+i);if(el)el.style.display=i===n?'':'none';
+    const dot=document.getElementById('d'+i);if(dot)dot.classList.toggle('on',i<=n);
+  });
+  if(n===3){
+    userPts+=curBuyItem.pts;
+    if(!purchased.includes(curBuyItem.id))purchased.push(curBuyItem.id);
+    document.getElementById('nav-pts').textContent=userPts;
+    document.getElementById('s-e').textContent=curBuyItem.e;
+    document.getElementById('s-prog').textContent=curBuyItem.prog.split('·')[0].trim();
+    document.getElementById('s-pts-lbl').textContent='+'+curBuyItem.pts+' wool balls earned!';
+    document.getElementById('s-wool').textContent=Array(Math.min(Math.floor(curBuyItem.pts/15),6)).fill('🧶').join(' ');
+    document.getElementById('modal-checkout').style.display='none';
+    document.getElementById('modal-success').style.display='';
+  }
+}
+function closeModal(){document.getElementById('buy-modal').classList.remove('on');}
+function renderSpeciesList(){
+  document.getElementById('species-list').style.display='';
+  document.getElementById('species-detail').style.display='none';
+  document.getElementById('species-grid').innerHTML=SPECIES.map(s=>{
+    const pct=Math.round(s.raised/s.goal*100);
+    return`<div class="card" onclick="showSpeciesDetail(${s.id})">
+      <div class="card-img" style="background:${s.bg}"><span style="font-size:4rem">${s.e}</span><span class="sbadge ${s.st}">${s.sl}</span></div>
+      <div class="card-body">
+        <div class="card-name">${s.n}</div><div class="card-sci">${s.sci}</div>
+        <p style="font-size:.75rem;color:var(--muted);line-height:1.5;margin-bottom:.6rem">${s.desc.slice(0,90)}...</p>
+        <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%"></div></div>
+        <div class="pbar-labels"><span>$${s.raised.toLocaleString()} raised</span><span>${pct}%</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function showSpeciesDetail(id){
+  const s=SPECIES.find(x=>x.id===id),pct=Math.round(s.raised/s.goal*100);
+  document.getElementById('species-list').style.display='none';
+  document.getElementById('species-detail').style.display='';
+  document.getElementById('det-content').innerHTML=`
+    <div class="det-hero">
+      <div class="det-emoji-bg" style="background:${s.bg}">${s.e}</div>
+      <div class="det-info">
+        <div class="det-name">${s.n}</div><div class="det-sci">${s.sci}</div>
+        <span class="sbadge ${s.st}" style="position:static;display:inline-block;margin-bottom:.75rem">${s.sl}</span>
+        <div class="det-desc">${s.desc}</div>
+        <div style="font-size:.8rem;font-weight:500;color:var(--bark);margin-bottom:6px">🌿 ${s.prog}</div>
+        <div class="det-pbar"><div class="det-pbar-fill" style="width:${pct}%"></div></div>
+        <div class="det-pbar-labels"><span>$${s.raised.toLocaleString()} raised</span><span>Goal: $${s.goal.toLocaleString()}</span></div>
+        <div style="margin-top:1rem"><button class="buybtn" onclick="openBuy(${s.id})" style="padding:8px 18px;font-size:.82rem">Buy Pattern — $${s.price.toFixed(2)}</button></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab on" onclick="switchTab(this,'tab-info')">📊 Infographic</button>
+      <button class="tab" onclick="switchTab(this,'tab-vids')">🎬 Videos</button>
+      <button class="tab" onclick="switchTab(this,'tab-arts')">📄 Articles</button>
+    </div>
+    <div id="tab-info" class="tab-pnl on">
+      <div class="infograph">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--sage-dk)">${s.n} — Key Facts</div>
+        <div class="infograph-grid">
+          <div class="istat"><div class="istat-num">${s.pop}</div><div class="istat-lbl">Wild population</div></div>
+          <div class="istat"><div class="istat-num" style="font-size:1rem">${s.hab}</div><div class="istat-lbl">Primary habitat</div></div>
+          <div class="istat"><div class="istat-num" style="font-size:.9rem;line-height:1.3">${s.threat}</div><div class="istat-lbl">Main threat</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-vids" class="tab-pnl">
+      <div class="video-card"><div style="font-size:7rem;opacity:.3">${s.e}</div><div class="play-btn">▶</div></div>
+      <p style="font-size:.8rem;color:var(--muted)">"${s.n} — Race Against Extinction" · 24 min documentary</p>
+    </div>
+    <div id="tab-arts" class="tab-pnl">
+      <div class="article-item"><div style="font-size:1.7rem">📰</div><div><div class="art-title">Recovery efforts show promising results for ${s.n}</div><div class="art-meta">Conservation Biology Journal · March 2025</div></div></div>
+      <div class="article-item"><div style="font-size:1.7rem">🔬</div><div><div class="art-title">Genetic diversity analysis of remaining wild populations</div><div class="art-meta">Nature · January 2025</div></div></div>
+      <div class="article-item"><div style="font-size:1.7rem">📊</div><div><div class="art-title">Habitat restoration impact: a 5-year study</div><div class="art-meta">WWF Research Report · 2024</div></div></div>
+    </div>`;
+}
+function showSpeciesList(){renderSpeciesList();}
+function switchTab(btn,panelId){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.tab-pnl').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');document.getElementById(panelId).classList.add('on');
+}
+function renderGallery(){
+  const upload=`<div class="upload-card" onclick="toast('Upload coming soon! 📸')"><div style="font-size:1.6rem;color:var(--clay)">⬆</div><div style="font-size:.78rem;color:var(--clay);font-weight:500">Share your plushie</div><div style="font-size:.68rem;color:var(--muted)">JPG, PNG up to 10 MB</div></div>`;
+  document.getElementById('gallery-grid').innerHTML=upload+GALLERY.map(p=>`
+    <div class="gcard"><div class="gcard-img">${p.e}</div>
+    <div class="gcard-body">
+      <div class="gcard-user"><div class="gcard-av" style="background:${p.c}">${p.av}</div><div class="gcard-name">${p.n}</div></div>
+      <div class="gcard-cap">${p.cap}</div>
+      <div class="gcard-footer"><div class="glikes">♡ ${p.likes}</div><div class="gspecies">${p.sp}</div></div>
+    </div></div>`).join('');
+}
+function renderForum(){
+  document.getElementById('forum-posts').innerHTML=FORUM_POSTS.map(p=>`
+    <div class="forum-post">
+      <div class="post-header"><div class="post-av" style="background:${p.c}">${p.av}</div>
+        <div><div class="post-name">${p.u}</div><div class="post-time">${p.t}</div></div>
+        <div class="post-tag">${p.tag}</div></div>
+      <div class="post-body">${p.body}</div>
+      <div class="post-actions">
+        <button class="pabtn" onclick="this.textContent='♥ '+(parseInt(this.textContent.replace(/\D/g,''))+1);this.style.color='var(--clay)'">♡ ${p.likes}</button>
+        <button class="pabtn">💬 ${p.comments} replies</button>
+        <button class="pabtn" onclick="toast('Link copied!')">↗ Share</button>
+      </div>
+    </div>`).join('');
+}
+function renderAccount(){
+  document.getElementById('profile-pts').textContent=userPts;
+  document.getElementById('nav-pts').textContent=userPts;
+  const balls=Math.floor(userPts/10);
+  document.getElementById('wool-balls-row').innerHTML=Array(Math.min(balls,80)).fill('<span style="font-size:1.35rem">🧶</span>').join('');
+  document.getElementById('stat-patterns').textContent=purchased.length;
+  const total=purchased.reduce((a,id)=>{const s=SPECIES.find(x=>x.id===id);return a+(s?s.price:0);},0);
+  document.getElementById('stat-donated').textContent='$'+total.toFixed(0);
+  document.getElementById('stat-rows').textContent=Object.values(rowState).filter(Boolean).length;
+  renderTracker();renderPurchaseList();
+}
+function renderTracker(){
+  const owned=TRACKER_PATTERNS.filter(p=>purchased.includes(p.id));
+  const totalRows=owned.reduce((a,p)=>a+p.sections.reduce((b,s)=>b+s.rows.length,0),0);
+  const doneRows=Object.values(rowState).filter(Boolean).length;
+  document.getElementById('tracker-overall').textContent=`${doneRows} / ${totalRows} rows done`;
+  document.getElementById('tracker-body').innerHTML=owned.map(pat=>{
+    const allRows=pat.sections.reduce((a,s)=>a+s.rows.length,0);
+    const doneInPat=pat.sections.reduce((a,s,si)=>a+s.rows.filter((_,ri)=>rowState[`${pat.id}_${si}_${ri}`]).length,0);
+    const pct=allRows?Math.round(doneInPat/allRows*100):0;
+    const isOpen=trackerOpen[pat.id];
+    const rowsHtml=pat.sections.map((sec,si)=>`
+      <div class="row-section-title">${sec.title}</div>
+      ${sec.rows.map((row,ri)=>{const key=`${pat.id}_${si}_${ri}`,done=!!rowState[key];
+        return`<div class="row-item" onclick="toggleRow('${key}')">
+          <div class="row-check${done?' done':''}">${done?'<span style="color:#fff;font-size:10px">✓</span>':''}</div>
+          <div class="row-label${done?' done':''}">${row}</div>
+        </div>`;}).join('')}`).join('');
+    return`<div class="pattern-item">
+      <div class="pattern-item-header" onclick="toggleTracker(${pat.id})">
+        <div class="pi-emoji">${pat.e}</div>
+        <div><div class="pi-name">${pat.n}</div><div class="pi-sci">${pat.sci}</div></div>
+        <div class="pi-progress"><div class="pi-pct">${pct}%</div><div class="pi-count">${doneInPat}/${allRows} rows</div></div>
+        <div class="pi-toggle">${isOpen?'▲':'▼'}</div>
+      </div>
+      <div class="pi-bar-wrap"><div class="pi-bar-fill" style="width:${pct}%"></div></div>
+      <div class="pattern-rows${isOpen?' open':''}">${rowsHtml}</div>
+    </div>`;
+  }).join('');
+}
+function toggleRow(key){
+  rowState[key]=!rowState[key];
+  document.getElementById('stat-rows').textContent=Object.values(rowState).filter(Boolean).length;
+  renderTracker();toast(rowState[key]?'Row completed! ✓':'Row unmarked');
+}
+function toggleTracker(id){trackerOpen[id]=!trackerOpen[id];renderTracker();}
+function renderPurchaseList(){
+  const items=SPECIES.filter(s=>purchased.includes(s.id));
+  const dates=['May 3, 2025','Apr 18, 2025','Feb 14, 2025'];
+  document.getElementById('purchase-list').innerHTML=items.map((s,i)=>`
+    <div class="purch-item"><div class="purch-e">${s.e}</div>
+    <div><div class="purch-name">${s.n} Pattern</div><div class="purch-date">${dates[i]||'2025'}</div></div>
+    <div class="purch-pts">+${s.pts} 🧶</div></div>`).join('');
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400);}
+renderHomeConBars();renderFeatured();
+</script>
+</body>
+</html>
